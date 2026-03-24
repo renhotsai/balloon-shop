@@ -1,0 +1,22 @@
+{
+  "name": "balloon-shop",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev:storefront": "yarn workspace storefront dev",
+    "dev:admin": "yarn workspace admin dev",
+    "build:types": "yarn workspace @balloon/types build",
+    "build:utils": "yarn workspace @balloon/utils build",
+    "build:ui": "yarn workspace @balloon/ui type-check",
+    "build:packages": "yarn build:types && yarn build:utils",
+    "build": "yarn build:packages && yarn workspace storefront build && yarn workspace admin build",
+    "type-check": "yarn workspaces run type-check"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.5"
+  }
+}

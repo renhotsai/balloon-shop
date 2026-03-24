@@ -1,0 +1,93 @@
+import { Order, OrderStatus, BalloonMaterial } from "@balloon/types";
+
+const PRODUCTS = {
+  "latex-001":  { id: "latex-001",  name: "Classic Red Latex",     price: 299,  material: BalloonMaterial.Latex,  color: "Red",       stock: 150, imageUrl: "" },
+  "foil-001":   { id: "foil-001",   name: "Gold Star Foil",        price: 799,  material: BalloonMaterial.Foil,   color: "Gold",      stock: 60,  imageUrl: "" },
+  "chrome-001": { id: "chrome-001", name: "Rose Gold Chrome",      price: 1299, material: BalloonMaterial.Chrome, color: "Rose Gold", stock: 30,  imageUrl: "" },
+  "bubble-001": { id: "bubble-001", name: "Clear Confetti Bubble", price: 1499, material: BalloonMaterial.Bubble, color: "Clear",     stock: 20,  imageUrl: "" },
+};
+
+export const MOCK_ORDERS: Order[] = [
+  {
+    id: "ORD-001",
+    customer: { id: "c1", name: "Alice Johnson",   email: "alice@example.com",    address: { line1: "1 Park Ave",      city: "New York",     state: "NY", zip: "10001", country: "US" } },
+    items: [{ product: PRODUCTS["latex-001"],  quantity: 10, unitPrice: 299  }],
+    status: OrderStatus.Delivered,
+    total: 3255,  tax: 265,
+    createdAt: "2026-03-10T09:00:00Z", updatedAt: "2026-03-12T14:00:00Z",
+  },
+  {
+    id: "ORD-002",
+    customer: { id: "c2", name: "Bob Martinez",    email: "bob@example.com",      address: { line1: "42 Broadway",     city: "New York",     state: "NY", zip: "10004", country: "US" } },
+    items: [{ product: PRODUCTS["foil-001"],   quantity: 5,  unitPrice: 799  }, { product: PRODUCTS["latex-001"], quantity: 20, unitPrice: 299 }],
+    status: OrderStatus.Processing,
+    total: 8683,  tax: 708,
+    createdAt: "2026-03-18T10:30:00Z", updatedAt: "2026-03-19T08:00:00Z",
+  },
+  {
+    id: "ORD-003",
+    customer: { id: "c3", name: "Carol White",     email: "carol@example.com",    address: { line1: "99 5th Ave",      city: "Brooklyn",     state: "NY", zip: "11201", country: "US" } },
+    items: [{ product: PRODUCTS["chrome-001"], quantity: 2,  unitPrice: 1299 }],
+    status: OrderStatus.OutForDelivery,
+    total: 2829,  tax: 231,
+    createdAt: "2026-03-20T11:00:00Z", updatedAt: "2026-03-22T09:30:00Z",
+  },
+  {
+    id: "ORD-004",
+    customer: { id: "c4", name: "David Kim",       email: "david@example.com",    address: { line1: "55 Bleecker St",  city: "New York",     state: "NY", zip: "10012", country: "US" } },
+    items: [{ product: PRODUCTS["bubble-001"], quantity: 3,  unitPrice: 1499 }],
+    status: OrderStatus.Confirmed,
+    total: 4896,  tax: 399,
+    createdAt: "2026-03-21T14:15:00Z", updatedAt: "2026-03-21T15:00:00Z",
+  },
+  {
+    id: "ORD-005",
+    customer: { id: "c5", name: "Eva Torres",      email: "eva@example.com",      address: { line1: "100 Queens Blvd", city: "Queens",       state: "NY", zip: "11375", country: "US" } },
+    items: [{ product: PRODUCTS["foil-001"],   quantity: 8,  unitPrice: 799  }],
+    status: OrderStatus.Pending,
+    total: 6959,  tax: 567,
+    createdAt: "2026-03-23T07:00:00Z", updatedAt: "2026-03-23T07:00:00Z",
+  },
+  {
+    id: "ORD-006",
+    customer: { id: "c6", name: "Frank Liu",       email: "frank@example.com",    address: { line1: "7 Ocean Ave",     city: "Staten Island", state: "NY", zip: "10301", country: "US" } },
+    items: [{ product: PRODUCTS["latex-001"],  quantity: 50, unitPrice: 299  }],
+    status: OrderStatus.Cancelled,
+    total: 16276, tax: 1326,
+    createdAt: "2026-03-15T13:00:00Z", updatedAt: "2026-03-15T16:00:00Z",
+    notes: "Customer requested cancellation",
+  },
+  {
+    id: "ORD-007",
+    customer: { id: "c7", name: "Grace Patel",     email: "grace@example.com",    address: { line1: "200 Flatbush",    city: "Brooklyn",     state: "NY", zip: "11217", country: "US" } },
+    items: [{ product: PRODUCTS["chrome-001"], quantity: 4,  unitPrice: 1299 }, { product: PRODUCTS["bubble-001"], quantity: 2, unitPrice: 1499 }],
+    status: OrderStatus.Refunded,
+    total: 8921,  tax: 727,
+    createdAt: "2026-03-08T10:00:00Z", updatedAt: "2026-03-09T11:00:00Z",
+    notes: "Items arrived damaged",
+  },
+  {
+    id: "ORD-008",
+    customer: { id: "c8", name: "Henry Brown",     email: "henry@example.com",    address: { line1: "34 Riverside Dr", city: "New York",     state: "NY", zip: "10023", country: "US" } },
+    items: [{ product: PRODUCTS["bubble-001"], quantity: 6,  unitPrice: 1499 }],
+    status: OrderStatus.Delivered,
+    total: 9792,  tax: 798,
+    createdAt: "2026-03-05T09:00:00Z", updatedAt: "2026-03-07T15:00:00Z",
+  },
+  {
+    id: "ORD-009",
+    customer: { id: "c9", name: "Isabella Chen",   email: "isabella@example.com", address: { line1: "12 Lexington Ave", city: "New York",    state: "NY", zip: "10010", country: "US" } },
+    items: [{ product: PRODUCTS["foil-001"],   quantity: 12, unitPrice: 799  }],
+    status: OrderStatus.Confirmed,
+    total: 10439, tax: 851,
+    createdAt: "2026-03-22T16:00:00Z", updatedAt: "2026-03-22T16:30:00Z",
+  },
+  {
+    id: "ORD-010",
+    customer: { id: "c10", name: "Jake Wilson",    email: "jake@example.com",     address: { line1: "8 W 77th St",     city: "New York",     state: "NY", zip: "10024", country: "US" } },
+    items: [{ product: PRODUCTS["latex-001"],  quantity: 25, unitPrice: 299  }, { product: PRODUCTS["chrome-001"], quantity: 1, unitPrice: 1299 }],
+    status: OrderStatus.Processing,
+    total: 9553,  tax: 779,
+    createdAt: "2026-03-19T11:00:00Z", updatedAt: "2026-03-20T09:00:00Z",
+  },
+];
