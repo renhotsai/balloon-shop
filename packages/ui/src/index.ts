@@ -4,3 +4,4 @@ export { StatusBadge } from "./StatusBadge";
 export { Modal } from "./Modal";
 export { Card } from "./Card";
 export { Input } from "./Input";
+export { Spinner } from "./Spinner";

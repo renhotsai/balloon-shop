@@ -1,5 +1,6 @@
 import {
   BalloonProduct,
+  CartItem,
   OrderStatus,
   ProductFilters,
 } from "@balloon/types";
@@ -51,10 +52,88 @@ export function getNextOrderStatuses(current: OrderStatus): OrderStatus[] {
 // ─── ID Generation ────────────────────────────────────────────────────────────
 
 /**
- * Generates a short random alphanumeric ID.
+ * Generates a short random alphanumeric ID with an optional prefix.
+ * generateId()        → "ABC12345"
+ * generateId("ORD")  → "ORD-ABC12345"
  */
-export function generateId(): string {
-  return Math.random().toString(36).slice(2, 10).toUpperCase();
+export function generateId(prefix?: string): string {
+  const id = Math.random().toString(36).slice(2, 10).toUpperCase();
+  return prefix ? `${prefix}-${id}` : id;
+}
+
+// ─── Cart Calculations ────────────────────────────────────────────────────────
+
+/** Sums price × quantity for all cart items. Returns total in cents. */
+export function calcCartSubtotal(items: CartItem[]): number {
+  return items.reduce((sum, i) => sum + i.product.price * i.quantity, 0);
+}
+
+/** Free shipping on orders $50+, otherwise $5.99 flat. Returns cents. */
+export function calcShipping(subtotalCents: number): number {
+  return subtotalCents >= 5000 ? 0 : 599;
+}
+
+/** Full order total: subtotal + shipping + tax. All values in cents. */
+export function calcOrderTotal(subtotal: number, shipping: number, tax: number): number {
+  return subtotal + shipping + tax;
+}
+
+// ─── Order Status Helpers ─────────────────────────────────────────────────────
+
+const STATUS_LABELS: Record<OrderStatus, string> = {
+  [OrderStatus.Pending]:        "Pending",
+  [OrderStatus.Confirmed]:      "Confirmed",
+  [OrderStatus.Processing]:     "Processing",
+  [OrderStatus.OutForDelivery]: "Out for Delivery",
+  [OrderStatus.Delivered]:      "Delivered",
+  [OrderStatus.Cancelled]:      "Cancelled",
+  [OrderStatus.Refunded]:       "Refunded",
+};
+
+/** Returns a human-readable label for an order status. */
+export function getOrderStatusLabel(status: OrderStatus): string {
+  return STATUS_LABELS[status];
+}
+
+const STATUS_COLORS: Record<OrderStatus, string> = {
+  [OrderStatus.Pending]:        "#6b7280",
+  [OrderStatus.Confirmed]:      "#3b82f6",
+  [OrderStatus.Processing]:     "#6366f1",
+  [OrderStatus.OutForDelivery]: "#f59e0b",
+  [OrderStatus.Delivered]:      "#22c55e",
+  [OrderStatus.Cancelled]:      "#ef4444",
+  [OrderStatus.Refunded]:       "#a855f7",
+};
+
+/** Returns a hex color for use in status indicators. */
+export function getOrderStatusColor(status: OrderStatus): string {
+  return STATUS_COLORS[status];
+}
+
+// ─── Date Formatting ──────────────────────────────────────────────────────────
+
+/**
+ * Formats an ISO 8601 date string as a human-readable date.
+ * formatDate("2026-03-10T09:00:00Z") → "Mar 10, 2026"
+ */
+export function formatDate(iso: string): string {
+  return new Date(iso).toLocaleDateString("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+  });
+}
+
+// ─── Validation ───────────────────────────────────────────────────────────────
+
+/** Returns true if the string is a syntactically valid email address. */
+export function isValidEmail(email: string): boolean {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
+
+/** Returns true if the string is a valid US ZIP code (5 digits or ZIP+4). */
+export function isValidZip(zip: string): boolean {
+  return /^\d{5}(-\d{4})?$/.test(zip);
 }
 
 // ─── Product Filtering ────────────────────────────────────────────────────────

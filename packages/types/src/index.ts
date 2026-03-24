@@ -88,6 +88,14 @@ export interface ApiResponse<T> {
   error?: string;
 }
 
+export interface PaginatedResponse<T> {
+  data: T[];
+  total: number;
+  page: number;
+  pageSize: number;
+  totalPages: number;
+}
+
 export interface ProductFilters {
   material?: BalloonMaterial | "all";
   minPrice?: number;

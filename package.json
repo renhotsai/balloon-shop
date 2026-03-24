@@ -7,6 +7,7 @@
     "apps/*"
   ],
   "scripts": {
+    "dev": "concurrently \"yarn workspace storefront dev\" \"yarn workspace admin dev\"",
     "dev:storefront": "yarn workspace storefront dev",
     "dev:admin": "yarn workspace admin dev",
     "build:types": "yarn workspace @balloon/types build",
@@ -17,6 +18,7 @@
     "type-check": "yarn workspaces run type-check"
   },
   "devDependencies": {
+    "concurrently": "^8.2.2",
     "typescript": "^5.4.5"
   }
 }
